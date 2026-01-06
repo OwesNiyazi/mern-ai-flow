@@ -2,11 +2,12 @@ import { useState } from "react";
 import ReactFlow, { Background, Controls } from "reactflow";
 import "reactflow/dist/style.css";
 import axios from "axios";
-
+import API from "./api";
 export default function App() {
   const [prompt, setPrompt] = useState("");
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
+console.log("API URL:", import.meta.env.VITE_API_URL);
 
   const nodes = [
     {
@@ -57,10 +58,8 @@ export default function App() {
 
     setLoading(true);
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/ask-ai",
-        { prompt }
-      );
+      const res = await API.post("/api/ask-ai", { prompt });
+
       setResult(res.data.answer);
     } catch (err) {
       alert("Failed to get AI response");
@@ -71,10 +70,11 @@ export default function App() {
   const saveFlow = async () => {
     if (!result) return alert("Run the flow first");
 
-    await axios.post("http://localhost:5000/api/save", {
-      prompt,
-      response: result,
-    });
+  await API.post("/api/save", {
+  prompt,
+  response: result,
+});
+
 
     alert("Saved to MongoDB");
   };
