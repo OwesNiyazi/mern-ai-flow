@@ -1,69 +1,209 @@
+/* ================= BASE RESET ================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: #e5e7eb;
+  background-color: #0f172a;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  width: 100%;
   margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+}
+
+/* ================= APP LAYOUT ================= */
+
+.app-root {
+  height: 100vh;
   display: flex;
-  place-items: center;
-  background-color: #0d15a2;
-  
+  flex-direction: column;
+  overflow: hidden;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* ================= HEADER ================= */
+
+.app-header {
+  height: 60px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, #020617, #020617ee);
+  border-bottom: 1px solid #1e293b;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
-button {
+.app-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-primary {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 7px 14px;
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+  font-size: 13px;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.btn-primary:hover {
+  background: #4f46e5;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #020617;
+}
+
+/* ================= FLOW AREA ================= */
+
+.flow-container {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(
+    circle at top,
+    #0b1220 0%,
+    #020617 80%
+  );
+}
+
+/* ================= FLOW NODES ================= */
+
+.flow-node {
+  width: 260px;
+  max-width: 90vw;
+
+  background: #020617;
+  border-radius: 14px;
+  padding: 14px;
+
+  border: 1px solid #1e293b;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+}
+
+.node-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.node-textarea {
+  width: 100%;
+  height: 80px;
+
+  background: #020617;
+  color: #e5e7eb;
+
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px;
+
+  resize: none;
+  font-size: 13px;
+  outline: none;
+}
+
+.node-textarea:focus {
+  border-color: #6366f1;
+}
+
+.node-result {
+  min-height: 80px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #e5e7eb;
+}
+
+/* ================= REACT FLOW ================= */
+
+.react-flow__controls {
+  box-shadow: none;
+}
+
+.react-flow__controls button {
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: #e5e7eb;
+  width: 32px;
+  height: 32px;
+}
+
+.react-flow__controls button:hover {
+  background: #1e293b;
+}
+
+/* ================= MOBILE OPTIMIZATION ================= */
+
+@media (max-width: 768px) {
+  .app-header {
+    height: 56px;
+    padding: 0 12px;
   }
-  a:hover {
-    color: #747bff;
+
+  .app-header h2 {
+    font-size: 14px;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .flow-node {
+    width: 220px;
+    padding: 12px;
+  }
+
+  .node-textarea,
+  .node-result {
+    font-size: 12px;
+  }
+
+  .react-flow__controls {
+    bottom: 12px !important;
+    left: 12px !important;
   }
 }
